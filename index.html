@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel関数 勉強会資料</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+    body {
+        font-family: 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+        line-height: 1.8;
+        color: #333;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+    
+    .container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+    
+    header {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    
+    header h1 {
+        font-size: 2.5em;
+        color: #2d3748;
+        margin-bottom: 10px;
+    }
+    
+    header p {
+        color: #718096;
+        font-size: 1.1em;
+    }
+    
+    .section {
+        background: white;
+        border-radius: 20px;
+        padding: 35px;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+    
+    .section h2 {
+        font-size: 1.6em;
+        color: #2d3748;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #667eea;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    
+    .section h2 .icon {
+        font-size: 1.2em;
+    }
+    
+    .function-card {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 20px;
+        border-left: 4px solid #667eea;
+    }
+    
+    .function-card:last-child {
+        margin-bottom: 0;
+    }
+    
+    .function-card h3 {
+        color: #667eea;
+        font-size: 1.3em;
+        margin-bottom: 12px;
+    }
+    
+    .function-card .syntax {
+        background: #1a202c;
+        color: #68d391;
+        padding: 15px 20px;
+        border-radius: 8px;
+        font-family: 'Consolas', 'Monaco', monospace;
+        margin: 15px 0;
+        font-size: 1.05em;
+        overflow-x: auto;
+    }
+    
+    .function-card .description {
+        color: #4a5568;
+        margin-bottom: 15px;
+    }
+    
+    .example {
+        background: #edf2f7;
+        border-radius: 8px;
+        padding: 15px 20px;
+        margin-top: 15px;
+    }
+    
+    .example-title {
+        font-weight: bold;
+        color: #2d3748;
+        margin-bottom: 8px;
+    }
+    
+    .example-content {
+        font-family: 'Consolas', 'Monaco', monospace;
+        color: #553c9a;
+    }
+    
+    .tip-box {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        border-radius: 12px;
+        padding: 20px 25px;
+        margin-top: 20px;
+        border-left: 4px solid #f59e0b;
+    }
+    
+    .tip-box h4 {
+        color: #92400e;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+    
+    .comparison-table th,
+    .comparison-table td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    
+    .comparison-table th {
+        background: #667eea;
+        color: white;
+        font-weight: 600;
+    }
+    
+    .comparison-table tr:hover {
+        background: #f7fafc;
+    }
+    
+    .level-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        font-weight: 600;
+    }
+    
+    .level-basic {
+        background: #c6f6d5;
+        color: #22543d;
+    }
+    
+    .level-intermediate {
+        background: #bee3f8;
+        color: #2a4365;
+    }
+    
+    .level-advanced {
+        background: #fed7e2;
+        color: #702459;
+    }
+    
+    .shortcut-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+    }
+    
+    .shortcut-item {
+        background: #f8fafc;
+        padding: 15px 20px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .shortcut-key {
+        background: #2d3748;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 6px;
+        font-family: 'Consolas', monospace;
+        font-size: 0.9em;
+    }
+    
+    footer {
+        text-align: center;
+        color: white;
+        padding: 30px;
+        opacity: 0.9;
+    }
+    
+    @media print {
+        body {
+            background: white;
+            padding: 0;
+        }
+        .section {
+            box-shadow: none;
+            border: 1px solid #ddd;
+            break-inside: avoid;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Excel関数 勉強会</h1>
+            <p>業務効率を劇的に改善する実践的な関数テクニック</p>
+        </header>
+
+```
+    <!-- 基本関数 -->
+    <div class="section">
+        <h2><span class="icon">🔰</span> 基本関数（まずはここから）</h2>
+        
+        <div class="function-card">
+            <h3>SUM / AVERAGE / COUNT</h3>
+            <p class="description">データの合計、平均、個数を求める最も基本的な関数です。</p>
+            <div class="syntax">=SUM(範囲)　　 =AVERAGE(範囲)　　 =COUNT(範囲)</div>
+            <div class="example">
+                <div class="example-title">使用例</div>
+                <div class="example-content">
+                    =SUM(A1:A100)　→ A1からA100までの合計<br>
+                    =AVERAGE(B2:B50)　→ 平均値を計算<br>
+                    =COUNT(C:C)　→ C列の数値の個数
+                </div>
+            </div>
+        </div>
+
+        <div class="function-card">
+            <h3>MAX / MIN</h3>
+            <p class="description">範囲内の最大値・最小値を取得します。</p>
+            <div class="syntax">=MAX(範囲)　　 =MIN(範囲)</div>
+            <div class="example">
+                <div class="example-title">使用例</div>
+                <div class="example-content">
+                    =MAX(A1:A100)　→ 最大値<br>
+                    =MIN(A1:A100)　→ 最小値
+                </div>
+            </div>
+        </div>
+
+        <div class="function-card">
+            <h3>IF</h3>
+            <p class="description">条件に基づいて異なる値を返す、条件分岐の基本関数です。</p>
+            <div class="syntax">=IF(条件, 真の場合, 偽の場合)</div>
+            <div class="example">
+                <div class="example-title">使用例</div>
+                <div class="example-content">
+                    =IF(A1>=80, "合格", "不合格")<br>
+                    =IF(B1="", "未入力", B1)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 検索・参照関数 -->
+    <div class="section">
+        <h2><span class="icon">🔍</span> 検索・参照関数</h2>
+        
+        <div class="function-card">
+            <h3>VLOOKUP</h3>
+            <p class="description">表の左端列を検索し、指定した列の値を返します。マスタ参照の定番関数です。</p>
+            <div class="syntax">=VLOOKUP(検索値, 範囲, 列番号, FALSE)</div>
+            <div class="example">
+                <div class="example-title">使用例：商品コードから商品名を取得</div>
+                <div class="example-content">
+                    =VLOOKUP(A2, 商品マスタ!$A:$C, 2, FALSE)
+                </div>
+            </div>
+            <div class="tip-box">
+                <h4>💡 ポイント</h4>
+                <p>第4引数は必ず <strong>FALSE</strong>（完全一致）を指定しましょう。TRUEは近似一致となり、予期しない結果になることがあります。</p>
+            </div>
+        </div>
+
+        <div class="function-card">
+            <h3>XLOOKUP <span class="level-badge level-advanced">Excel 365</span></h3>
+            <p class="description">VLOOKUPの進化版。左方向の検索も可能で、より柔軟に使えます。</p>
+            <div class="syntax">=XLOOKUP(検索値, 検索範囲, 戻り範囲, [見つからない場合])</div>
+            <div class="example">
+                <div class="example-title">使用例</div>
+                <div class="example-content">
+                    =XLOOKUP(A2, B:B, D:D, "該当なし")
+                </div>
+            </div>
+        </div>
+
+        <div class="function-card">
+            <h3>INDEX + MATCH</h3>
+            <p class="description">最も柔軟な検索方法。VLOOKUPでできないことも実現できます。</p>
+            <div class="syntax">=INDEX(戻り範囲, MATCH(検索値, 検索範囲, 0))</div>
+            <div class="example">
+                <div class="example-title">使用例：左方向への検索</div>
+                <div class="example-content">
+                    =INDEX(A:A, MATCH(D2, C:C, 0))
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 条件付き集計関数 -->
+    <div class="section">
+        <h2><span class="icon">📈</span> 条件付き集計関数</h2>
+        
+        <div class="function-card">
+            <h3>SUMIF / SUMIFS</h3>
+            <p class="description">条件に合致するデータのみを合計します。</p>
+            <div class="syntax">=SUMIF(条件範囲, 条件, 合計範囲)<br>=SUMIFS(合計範囲, 条件範囲1, 条件1, [条件範囲2, 条件2]...)</div>
+            <div class="example">
+                <div class="example-title">使用例</div>
+                <div class="example-content">
+                    =SUMIF(A:A, "東京", B:B)　→ 東京の売上合計<br>
+                    =SUMIFS(C:C, A:A, "東京", B:B, ">=2024/1/1")　→ 複数条件
+                </div>
+            </div>
+        </div>
+
+        <div class="function-card">
+            <h3>COUNTIF / COUNTIFS</h3>
+            <p class="description">条件に合致するセルの個数を数えます。</p>
+            <div class="syntax">=COUNTIF(範囲, 条件)<br>=COUNTIFS(範囲1, 条件1, [範囲2, 条件2]...)</div>
+            <div class="example">
+                <div class="example-title">使用例</div>
+                <div class="example-content">
+                    =COUNTIF(A:A, "完了")　→ "完了"の件数<br>
+                    =COUNTIF(B:B, ">=100")　→ 100以上の件数
+                </div>
+            </div>
+        </div>
+
+        <div class="function-card">
+            <h3>AVERAGEIF / AVERAGEIFS</h3>
+            <p class="description">条件に合致するデータの平均を計算します。</p>
+            <div class="syntax">=AVERAGEIF(条件範囲, 条件, 平均範囲)</div>
+            <div class="example">
+                <div class="example-title">使用例</div>
+                <div class="example-content">
+                    =AVERAGEIF(A:A, "A部門", B:B)　→ A部門の平均
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 文字列関数 -->
+    <div class="section">
+        <h2><span class="icon">✏️</span> 文字列操作関数</h2>
+        
+        <div class="function-card">
+            <h3>LEFT / RIGHT / MID</h3>
+            <p class="description">文字列の一部を抽出します。</p>
+            <div class="syntax">=LEFT(文字列, 文字数)　=RIGHT(文字列, 文字数)　=MID(文字列, 開始位置, 文字数)</div>
+            <div class="example">
+                <div class="example-title">使用例：「ABC-12345」から抽出</div>
+                <div class="example-content">
+                    =LEFT(A1, 3)　→ "ABC"<br>
+                    =RIGHT(A1, 5)　→ "12345"<br>
+                    =MID(A1, 5, 5)　→ "12345"
+                </div>
+            </div>
+        </div>
+
+        <div class="function-card">
+            <h3>CONCAT / TEXTJOIN</h3>
+            <p class="description">複数の文字列を結合します。</p>
+            <div class="syntax">=CONCAT(文字列1, 文字列2, ...)<br>=TEXTJOIN(区切り文字, 空白無視, 範囲)</div>
+            <div class="example">
+                <div class="example-title">使用例</div>
+                <div class="example-content">
+                    =CONCAT(A1, "-", B1)　→ "ABC-123"<br>
+                    =TEXTJOIN(",", TRUE, A1:A10)　→ カンマ区切りで結合
+                </div>
+            </div>
+        </div>
+
+        <div class="function-card">
+            <h3>SUBSTITUTE / REPLACE</h3>
+            <p class="description">文字列の置換を行います。</p>
+            <div class="syntax">=SUBSTITUTE(文字列, 検索文字, 置換文字)<br>=REPLACE(文字列, 開始位置, 文字数, 新文字列)</div>
+            <div class="example">
+                <div class="example-title">使用例</div>
+                <div class="example-content">
+                    =SUBSTITUTE(A1, "-", "")　→ ハイフンを削除<br>
+                    =SUBSTITUTE(A1, " ", "")　→ スペースを削除
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 日付関数 -->
+    <div class="section">
+        <h2><span class="icon">📅</span> 日付・時刻関数</h2>
+        
+        <div class="function-card">
+            <h3>TODAY / NOW</h3>
+            <p class="description">現在の日付・日時を取得します。</p>
+            <div class="syntax">=TODAY()　　 =NOW()</div>
+            <div class="example">
+                <div class="example-title">使用例</div>
+                <div class="example-content">
+                    =TODAY()　→ 2025/01/17<br>
+                    =DATEDIF(A1, TODAY(), "Y")　→ 経過年数
+                </div>
+            </div>
+        </div>
+
+        <div class="function-card">
+            <h3>YEAR / MONTH / DAY</h3>
+            <p class="description">日付から年・月・日を抽出します。</p>
+            <div class="syntax">=YEAR(日付)　=MONTH(日付)　=DAY(日付)</div>
+            <div class="example">
+                <div class="example-title">使用例</div>
+                <div class="example-content">
+                    =YEAR(A1)　→ 2025<br>
+                    =MONTH(A1)　→ 1<br>
+                    =TEXT(A1, "YYYY年MM月")　→ "2025年01月"
+                </div>
+            </div>
+        </div>
+
+        <div class="function-card">
+            <h3>EOMONTH / WORKDAY</h3>
+            <p class="description">月末日や営業日を計算します。</p>
+            <div class="syntax">=EOMONTH(開始日, 月数)　=WORKDAY(開始日, 日数)</div>
+            <div class="example">
+                <div class="example-title">使用例</div>
+                <div class="example-content">
+                    =EOMONTH(TODAY(), 0)　→ 今月末<br>
+                    =EOMONTH(TODAY(), 1)　→ 来月末<br>
+                    =WORKDAY(TODAY(), 5)　→ 5営業日後
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- エラー処理 -->
+    <div class="section">
+        <h2><span class="icon">🛡️</span> エラー処理関数</h2>
+        
+        <div class="function-card">
+            <h3>IFERROR / IFNA</h3>
+            <p class="description">エラー時の代替値を指定します。VLOOKUPと組み合わせて使うことが多いです。</p>
+            <div class="syntax">=IFERROR(数式, エラー時の値)<br>=IFNA(数式, #N/A時の値)</div>
+            <div class="example">
+                <div class="example-title">使用例</div>
+                <div class="example-content">
+                    =IFERROR(VLOOKUP(A1, B:C, 2, FALSE), "")<br>
+                    =IFERROR(A1/B1, 0)　→ 0除算エラーを防止
+                </div>
+            </div>
+        </div>
+
+        <div class="function-card">
+            <h3>ISBLANK / ISNA / ISERROR</h3>
+            <p class="description">セルの状態を確認する関数です。</p>
+            <div class="syntax">=ISBLANK(セル)　=ISNA(セル)　=ISERROR(セル)</div>
+            <div class="example">
+                <div class="example-title">使用例</div>
+                <div class="example-content">
+                    =IF(ISBLANK(A1), "未入力", A1)<br>
+                    =IF(ISNA(VLOOKUP(...)), "マスタ未登録", VLOOKUP(...))
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 関数比較表 -->
+    <div class="section">
+        <h2><span class="icon">📋</span> 検索関数の比較</h2>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>関数</th>
+                    <th>特徴</th>
+                    <th>左方向検索</th>
+                    <th>難易度</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>VLOOKUP</strong></td>
+                    <td>シンプルで覚えやすい</td>
+                    <td>×</td>
+                    <td><span class="level-badge level-basic">初級</span></td>
+                </tr>
+                <tr>
+                    <td><strong>XLOOKUP</strong></td>
+                    <td>柔軟で高機能（365専用）</td>
+                    <td>○</td>
+                    <td><span class="level-badge level-intermediate">中級</span></td>
+                </tr>
+                <tr>
+                    <td><strong>INDEX+MATCH</strong></td>
+                    <td>最も柔軟、どの環境でも使用可</td>
+                    <td>○</td>
+                    <td><span class="level-badge level-advanced">上級</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ショートカット -->
+    <div class="section">
+        <h2><span class="icon">⌨️</span> 便利なショートカットキー</h2>
+        <div class="shortcut-grid">
+            <div class="shortcut-item">
+                <span>数式バーに移動</span>
+                <span class="shortcut-key">F2</span>
+            </div>
+            <div class="shortcut-item">
+                <span>絶対参照の切替</span>
+                <span class="shortcut-key">F4</span>
+            </div>
+            <div class="shortcut-item">
+                <span>オートSUM</span>
+                <span class="shortcut-key">Alt + =</span>
+            </div>
+            <div class="shortcut-item">
+                <span>関数の挿入</span>
+                <span class="shortcut-key">Shift + F3</span>
+            </div>
+            <div class="shortcut-item">
+                <span>数式の表示切替</span>
+                <span class="shortcut-key">Ctrl + `</span>
+            </div>
+            <div class="shortcut-item">
+                <span>名前の定義</span>
+                <span class="shortcut-key">Ctrl + F3</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- まとめ -->
+    <div class="section">
+        <h2><span class="icon">🎯</span> まとめ：よく使う組み合わせパターン</h2>
+        
+        <div class="function-card">
+            <h3>パターン1：安全なVLOOKUP</h3>
+            <div class="syntax">=IFERROR(VLOOKUP(A1, マスタ!$A:$C, 2, FALSE), "")</div>
+            <p class="description">エラー処理を組み込んだ定番パターン。マスタに該当がない場合も安心。</p>
+        </div>
+
+        <div class="function-card">
+            <h3>パターン2：条件付き集計</h3>
+            <div class="syntax">=SUMIFS(金額列, 部門列, "営業部", 日付列, ">="&DATE(2025,1,1))</div>
+            <p class="description">複数条件での集計。月次レポートなどで活躍。</p>
+        </div>
+
+        <div class="function-card">
+            <h3>パターン3：日付の年月抽出</h3>
+            <div class="syntax">=TEXT(A1, "YYYY/MM")</div>
+            <p class="description">ピボットテーブルのグループ化の代わりにも使えます。</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>作成日: 2025年1月17日</p>
+    </footer>
+</div>
+
+</body>
+</html>
